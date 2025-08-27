@@ -1,26 +1,148 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Results</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Video Summary Results</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #0f2027, #064960, #2c5364);
+            color: #fff;
+        }
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: -webkit-linear-gradient(#00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        h2 {
+            margin-top: 25px;
+            color: #ffd700;
+        }
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            resize: none;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+        }
+        ul {
+            max-width: 900px;
+            margin: 10px auto;
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        audio {
+            display: block;
+            margin: 15px auto;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            font-size: 1.2rem;
+            color: #9de4ff;
+        }
+        .results-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 20px auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title span {
+            font-size: 1.5rem;
+        }
+    </style>
 </head>
 <body>
-    <h1>Processing Results</h1>
+
+<h1>📊 Video Summary Results</h1>
+
+<div class="results-container">
     {% if audio_url %}
-        <h2>Audio</h2>
+        <div class="section-title"><span>🔊</span><h2>Audio</h2></div>
         <audio controls>
             <source src="{{ audio_url }}" type="audio/mpeg">
             Your browser does not support the audio element.
         </audio>
     {% endif %}
-    <h2>Transcription</h2>
-    <textarea rows="10" cols="100" readonly>{{ transcription }}</textarea>
-    <h2>Summary</h2>
-    <textarea rows="10" cols="100" readonly>{{ summary }}</textarea>
-    <h2>Named Entities</h2>
-    <textarea rows="10" cols="100" readonly>{{ entities }}</textarea>
-    <h2>Keywords</h2>
-    <textarea rows="10" cols="100" readonly>{{ keywords }}</textarea>
-    <h2>Topics</h2>
-    <textarea rows="10" cols="100" readonly>{{ topics }}</textarea>
+
+    {% if transcription %}
+        <div class="section-title"><span>📝</span><h2>Transcription</h2></div>
+        <textarea readonly>{{ transcription }}</textarea>
+    {% endif %}
+
+    {% if summary %}
+        <div class="section-title"><span>📋</span><h2>Summary</h2></div>
+        <textarea readonly>{{ summary }}</textarea>
+    {% endif %}
+
+    {% if conclusion %}
+        <div class="section-title"><span>🔚</span><h2>Conclusion</h2></div>
+        <textarea readonly>{{ conclusion }}</textarea>
+    {% endif %}
+
+    {% if key_points %}
+        <div class="section-title"><span>✅</span><h2>Key Points</h2></div>
+        <ul>
+            {% for point in key_points %}
+                <li>👉 {{ point }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if entities %}
+        <div class="section-title"><span>🧠</span><h2>Named Entities</h2></div>
+        <textarea readonly>{{ entities }}</textarea>
+    {% endif %}
+
+    {% if keywords %}
+        <div class="section-title"><span>🔑</span><h2>Keywords</h2></div>
+        <ul>
+            {% for kw in keywords.split(',') %}
+                <li>🔑 {{ kw.strip() }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if topics %}
+        <div class="section-title"><span>📌</span><h2>Topics</h2></div>
+        <textarea readonly>{{ topics }}</textarea>
+    {% endif %}
+
+    <div class="centered-button" style="text-align:center; margin-top:20px;">
+        <form action="{{ url_for('index') }}" method="get">
+            <button type="submit">Try Another 🔄</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    ✨ Made with ❤️ by <strong>Sagar Singh</strong> 💻✨
+</footer>
+
 </body>
 </html>

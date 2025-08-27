@@ -3,176 +3,175 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI-Driven Podcast Summarization</title>
+    <title>🎥 AI Video Summarizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
     <style>
         body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
             margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #021704;
-            text-align: center; /* Center align text in the body */
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(to right, #0f2027, #1f1049, #2c5364);
+            color: #fff;
+            overflow-x: hidden;
         }
-
         h1 {
-            font-size: 3rem; /* Large font size for the heading */
-            margin-bottom: 40px; /* Space between the heading and container */
-            color: #333;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            text-align: center;
+            margin: 40px 0 20px;
+            background: -webkit-linear-gradient(#00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-
         .container {
             width: 90%;
             max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
             text-align: center;
-            background-color: #e8e7c5;
-            padding: 20px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
         }
-
-        .results-container {
-            width: 90%;
-            max-width: 900px; /* Increased width for the results container */
-            background-color: #cde8c5;
-            padding: 20px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            margin-top: 20px;
-            text-align: left; /* Left-align text in the results container */
-        }
-
-        .centered-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        textarea {
-            width: 100%;
-            height: 200px;
-            margin-bottom: 20px;
-            border-radius: 4px;
-            padding: 10px;
-            box-sizing: border-box;
-        }
-
         input[type="text"] {
             width: 100%;
-            padding: 10px;
-            margin-bottom: 20px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-            font-family: 'Tahoma', sans-serif;
-        }
-
-        button {
-            padding: 10px 20px;
-            border-radius: 4px;
+            padding: 14px;
+            border-radius: 8px;
             border: none;
-            background-color: #28a745;
-            color: white;
+            margin: 10px 0 20px;
             font-size: 16px;
+            outline: none;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            color: #fff;
             cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
         }
-
         button:hover {
-            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
         }
-
-        p {
-            color: red;
+        #processing-message {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ffde59;
+            margin-top: 20px;
+            display: none;
         }
-
-        .centered-text {
+        footer {
             text-align: center;
+            margin-top: 50px;
+            font-size: 1.2rem;
+            color: #9de4ff;
         }
-
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            margin: 10px 0;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            font-size: 15px;
+            resize: none;
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+        }
         .centered-button {
             display: flex;
             justify-content: center;
-            width: 100%;
-            margin-top: 20px;
+            margin-top: 25px;
         }
-
-        .hidden {
-            display: none; /* Hide elements with this class */
-        }
-
-        input::placeholder {
-            font-style: italic;
+        .results-container {
+            width: 90%;
+            max-width: 900px;
+            margin: 30px auto;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
         }
     </style>
 </head>
 <body>
-    <h1 style='font-family: monospace, sans-serif; color: #326aab; text-align: center; font-size: 36px;
-    -webkit-text-stroke: 0.5px white;'>MediaDigest: AI-Driven Video Analyzer and Insight Tool</h1>
-    <div class="container">
-        <form id="podcastForm" action="{{ url_for('process_podcast') }}" method="post" onsubmit="showProcessingMessage()">
-            <label for="youtube_url"><strong>Enter Video URL:</strong></label><br><br>
-            <input type="text" id="youtube_url" name="youtube_url" placeholder="Enter URL here">
-            <button type="submit">Process</button>
-        </form>
-    </div>
 
-    <p id="processing-message" class="hidden" style="color: #d12c7f; margin-top: 10px; font-size: 1.5rem; font-weight: bold;">Processing...</p>
+<h1>🎥 AI Video Summarizer Tool 📽️</h1>
 
-    {% if transcription or summary or entities or keywords or topics %}
-        <div id="results" class="results-container">
-            {% if error %}
-                <p>{{ error }}</p>
-            {% endif %}
+<div class="container">
+    <form id="podcastForm" action="{{ url_for('process_podcast') }}" method="post" onsubmit="showProcessingMessage()">
+        <label for="youtube_url"><strong>Enter YouTube Video URL:</strong></label><br>
+        <input type="text" id="youtube_url" name="youtube_url" placeholder="e.g. https://youtube.com/watch?v=...">
+        <button type="submit">Generate Summary 🚀</button>
+    </form>
+</div>
 
-            <p class="centered-text" style="color: green;">Processing complete.</p>
+<p id="processing-message">⏳ Processing... Please wait!</p>
 
-            {% if audio_url %}
-                <h2>Audio</h2>
-                <audio controls>
-                    <source src="{{ audio_url }}" type="audio/mpeg">
-                    Your browser does not support the audio element.
-                </audio>
-            {% endif %}
-
-            {% if transcription %}
-                <h2>Transcription</h2>
-                <textarea readonly>{{ transcription }}</textarea>
-            {% endif %}
-
-            {% if summary %}
-                <h2>Summary</h2>
-                <textarea readonly>{{ summary }}</textarea>
-            {% endif %}
-
-            {% if entities %}
-                <h2>Named Entities</h2>
-                <textarea readonly>{{ entities }}</textarea>
-            {% endif %}
-
-            {% if keywords %}
-                <h2>Keywords</h2>
-                <textarea readonly>{{ keywords }}</textarea>
-            {% endif %}
-
-            {% if topics %}
-                <h2>Topics</h2>
-                <textarea readonly>{{ topics }}</textarea>
-            {% endif %}
-
-            <div class="centered-button">
-                <form action="{{ url_for('index') }}" method="get">
-                    <button type="submit">Try Another</button>
-                </form>
-            </div>
-        </div>
+{% if transcription or summary or entities or keywords or topics %}
+<div id="results" class="results-container">
+    {% if error %}
+        <p>{{ error }}</p>
     {% endif %}
 
-    <script>
-        function showProcessingMessage() {
-            document.getElementById('processing-message').classList.remove('hidden');
-        }
-    </script>
+    <p style="color: #00ff7f; text-align:center; font-weight:bold;">✅ Processing Complete</p>
+
+    {% if audio_url %}
+        <h2>🔊 Audio Preview</h2>
+        <audio controls>
+            <source src="{{ audio_url }}" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    {% endif %}
+
+    {% if transcription %}
+        <h2>📝 Transcription</h2>
+        <textarea readonly>{{ transcription }}</textarea>
+    {% endif %}
+
+    {% if summary %}
+        <h2>📋 Summary</h2>
+        <textarea readonly>{{ summary }}</textarea>
+    {% endif %}
+
+    {% if entities %}
+        <h2>🧠 Named Entities</h2>
+        <textarea readonly>{{ entities }}</textarea>
+    {% endif %}
+
+    {% if keywords %}
+        <h2>🔑 Keywords</h2>
+        <textarea readonly>{{ keywords }}</textarea>
+    {% endif %}
+
+    {% if topics %}
+        <h2>📌 Topics</h2>
+        <textarea readonly>{{ topics }}</textarea>
+    {% endif %}
+
+    <div class="centered-button">
+        <form action="{{ url_for('index') }}" method="get">
+            <button type="submit">Try Another 🔄</button>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+<footer>
+    ✨ Made with ❤️ by <strong>Sagar Singh</strong> 💻✨
+</footer>
+
+<script>
+    function showProcessingMessage() {
+        document.getElementById('processing-message').style.display = "block";
+    }
+</script>
+
 </body>
 </html>
